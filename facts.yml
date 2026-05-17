@@ -1,0 +1,12 @@
+- name: Gather Cisco IOS facts
+  hosts: cisco_devices
+  gather_facts: no
+
+  tasks:
+    - name: Gather facts from router
+      ios_facts:
+      register: ios_facts_result
+
+    - name: Display router facts
+      debug:
+        var: ios_facts_result

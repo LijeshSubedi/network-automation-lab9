@@ -1,0 +1,32 @@
+---
+- name: Gather initial facts
+  ios_facts:
+  register: before
+  tags:
+    - display
+
+- name: Change hostname using inventory variable
+  ios_config:
+    lines:
+      - "hostname {{ router_hostname }}"
+  tags:
+    - config
+
+- name: Gather updated facts
+  ios_facts:
+  register: after
+  tags:
+    - display
+
+- name: Show old hostname
+  debug:
+    var: before.ansible_facts.ansible_net_hostname
+  tags:
+    - display
+
+- name: Show new hostname
+  debug:
+    var: after.ansible_facts.ansible_net_hostname
+  tags:
+    - display---
+# tasks file for MN521_AnsibleLab_Role

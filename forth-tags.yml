@@ -1,0 +1,22 @@
+- name: Learning Ansible Tags
+  hosts: cisco_devices
+  gather_facts: no
+
+  tasks:
+
+    - name: Display router facts
+      ios_facts:
+      tags:
+        - tag1
+
+    - name: Display hostname
+      debug:
+        msg: "This is router hostname"
+      tags:
+        - tag2
+
+    - name: Display completion message
+      debug:
+        msg: "Tags execution completed"
+      tags:
+        - tag3

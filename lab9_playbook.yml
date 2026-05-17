@@ -1,0 +1,8 @@
+---
+- name: Update and Verify Hostname and Interface Facts on Cisco IOS Devices
+  hosts: cisco_devices
+  gather_facts: no
+  connection: ansible.netcommon.network_cli
+
+  roles:
+    - ~/MN521_AnsibleLab_Role
